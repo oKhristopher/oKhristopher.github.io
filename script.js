@@ -53,6 +53,51 @@
     items.forEach((element) => observer.observe(element));
   }
 
+  const cardStates = [];
+  document.querySelectorAll('.flip').forEach((card) => {
+    const front = card.querySelector('.flip-front');
+    const back = card.querySelector('.flip-back');
+    const state = { pinned: false, hovered: false };
+    const render = () => {
+      const flipped = state.pinned || state.hovered;
+      const focused = document.activeElement;
+      card.classList.toggle('is-flipped', flipped);
+      card.querySelectorAll('.flip-toggle').forEach((button) => button.setAttribute('aria-expanded', String(flipped)));
+      if (front) front.inert = flipped;
+      if (back) back.inert = !flipped;
+      if (flipped && front?.contains(focused)) back?.querySelector('.flip-toggle')?.focus({ preventScroll: true });
+      if (!flipped && back?.contains(focused)) front?.querySelector('.flip-toggle')?.focus({ preventScroll: true });
+    };
+    cardStates.push({ card, state, render });
+    card.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      state.hovered = true;
+      render();
+    });
+    card.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      state.hovered = false;
+      render();
+    });
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
+      const flipped = state.pinned || state.hovered;
+      state.pinned = !flipped;
+      state.hovered = false;
+      render();
+    });
+    render();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    cardStates.forEach(({ card, state, render }) => {
+      if (!card.classList.contains('is-flipped')) return;
+      state.pinned = false;
+      state.hovered = false;
+      render();
+    });
+  });
+
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
@@ -161,8 +206,55 @@
   "Ir para o conteúdo": "Skip to content",
   "Abrir menu": "Open menu",
   "Fechar menu": "Close menu",
-  "Idioma / Language": "Language"
+  "Idioma / Language": "Language",
+  "Portfólio Web": "Portfolio website",
+  "Chatbot para WhatsApp e Instagram": "WhatsApp and Instagram chatbot",
+  "Buscador de vagas de TI": "IT job search tool",
+  "React e Next.js": "React and Next.js",
+  "Node.js e FastAPI": "Node.js and FastAPI",
+  "Git e GitHub": "Git and GitHub",
+  "SQL e SQL Server": "SQL and SQL Server",
+  "Khristopher Vasconcellos Vieira · Araraquara, SP ·": "Khristopher Vasconcellos Vieira · Araraquara, Brazil ·",
+  "Ver detalhes": "View details",
+  "Voltar": "Back",
+  "Tecnologias": "Technologies",
+  "Objetivo": "Goal",
+  "Solução": "Solution",
+  "Propósito": "Purpose",
+  "Dar à loja um catálogo online próprio e um canal direto para receber pedidos.": "Give the store its own online catalog and a direct channel for orders.",
+  "Catálogo com carrinho e finalização de pedido pelo WhatsApp. Painel administrativo para cadastrar produtos e imagens, armazenadas no Supabase. Conversão automática de fotos HEIC para JPEG no envio. Feed do Instagram alimentado por uma tabela no Supabase. Páginas de privacidade, termos e trocas e devoluções, com aviso de cookies.": "Catalog with cart and checkout through WhatsApp. Admin panel to add products and images, stored in Supabase. Automatic conversion of HEIC photos to JPEG on upload. Instagram feed powered by a Supabase table. Privacy, terms, and returns pages, with a cookie notice.",
+  "Loja entregue. A própria equipe gerencia produtos e imagens pelo painel, sem editar código. O site não processa pagamentos nem guarda pedidos.": "Store delivered. The team manages products and images through the admin panel, without editing code. The site does not process payments or store orders.",
+  "Criar uma presença digital para a empreendedora apresentar seus produtos de artesanato em feltro e facilitar o contato com clientes.": "Create a digital presence to showcase the entrepreneur's felt craft products and make contact with customers easier.",
+  "Site responsivo com catálogo, carrinho e finalização de pedido pelo WhatsApp, identidade visual própria e domínio personalizado.": "Responsive website with catalog, cart, and checkout through WhatsApp, custom visual identity, and custom domain.",
+  "Solução simples e funcional para a necessidade comercial da cliente: mostrar os produtos e receber pedidos.": "Simple, functional solution for the client's business need: showcasing products and receiving orders.",
+  "Ajudar a encontrar passagens bíblicas relacionadas a situações e sentimentos.": "Help users find Bible passages related to life situations and feelings.",
+  "Chat com IA que indica passagens. Antes de exibir, o servidor confirma a referência em uma API de versículos com seis versões. Seleção de temas, versículos salvos, leitura por livro e capítulo e limites de uso diário e por minuto. As chaves de API ficam apenas no servidor.": "AI chat that suggests passages. Before showing them, the server confirms the reference against a verses API with six versions. Topic selection, saved verses, reading by book and chapter, and daily and per-minute usage limits. API keys stay on the server only.",
+  "Projeto em desenvolvimento. Front-end e API são separados, o que permite evoluir cada parte sem afetar a outra.": "Project in development. The front end and API are separate, so each part can evolve without affecting the other.",
+  "Organizar a busca por vagas de tecnologia, priorizando vagas remotas elegíveis no Brasil.": "Organize the search for tech jobs, prioritizing remote roles open to candidates in Brazil.",
+  "Busca em cinco feeds públicos de vagas. Compara cada vaga com o currículo enviado em PDF ou DOCX e explica as competências encontradas e ausentes. Pipeline de candidaturas com etapas, anotações, lembretes e exportação em CSV.": "Searches five public job feeds. Compares each job with the resume submitted as PDF or DOCX and explains matched and missing skills. Application pipeline with stages, notes, reminders, and CSV export.",
+  "Ferramenta de uso pessoal para priorizar vagas e acompanhar candidaturas. Não é um projeto para cliente.": "Personal tool to prioritize jobs and track applications. Not a client project.",
+  "Apresentar projetos, conhecimentos, experiência profissional e currículo em um só lugar.": "Present projects, skills, professional experience, and resume in one place.",
+  "Site estático, sem framework, com versões em português e inglês, navegação por teclado e respeito à preferência de redução de movimento.": "Static site, no framework, in Portuguese and English, with keyboard navigation and respect for reduced-motion settings.",
+  "Porta de entrada para recrutadores, com currículo para download.": "Entry point for recruiters, with a downloadable resume.",
+  "Projeto em desenvolvimento. Front-end e API são separados, o que permite evoluir cada parte sem afetar a outra. Uma versão em Flutter está planejada para o futuro.": "Project in development. The front end and API are separate, so each part can evolve without affecting the other. A Flutter version is planned for the future.",
+  "Aplicação web pessoal": "Personal web application"
 };
+  const ariaRules = [
+    [/^Site d[oa] (.+) \(abre em nova aba\)$/, (m) => `Website of ${m[1]} (opens in new tab)`],
+    [/^GitHub d[oa] (.+) \(abre em nova aba\)$/, (m) => `GitHub of ${m[1]} (opens in new tab)`],
+    [/^Projeto (.+) \(abre em nova aba\)$/, (m) => `Project ${m[1]} (opens in new tab)`],
+    [/^(KV, Khristopher Vasconcellos Vieira), início$/, (m) => `${m[1]}, home`],
+  ];
+  const translateAria = (text, english) => {
+    if (!english) return text;
+    for (const [pattern, build] of ariaRules) {
+      const match = text.match(pattern);
+      if (match) return build(match);
+    }
+    return text;
+  };
+  const ariaElements = [...document.querySelectorAll('[aria-label]')];
+  const avatar = document.querySelector('.avatar');
   const originalTextNodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -191,6 +283,15 @@
     if (navToggle) navToggle.setAttribute('aria-label', english ? 'Open menu' : 'Abrir menu');
     const skip = document.querySelector('.skip');
     if (skip) skip.setAttribute('aria-label', english ? 'Skip to content' : 'Ir para o conteúdo');
+    ariaElements.forEach((element) => {
+      if (element.classList.contains('nav-toggle') || element.classList.contains('skip')) return;
+      const original = element.dataset.ariaPt ?? element.getAttribute('aria-label');
+      element.dataset.ariaPt = original;
+      element.setAttribute('aria-label', translateAria(original, english));
+    });
+    if (avatar) {
+      avatar.alt = english ? 'Portrait of Khristopher Vasconcellos Vieira' : 'Retrato de Khristopher Vasconcellos Vieira';
+    }
   };
   const updateLanguage = (language) => {
     window.clearTimeout(languageSwapTimer);
