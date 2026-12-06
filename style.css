@@ -743,3 +743,98 @@ main, footer, .nav {
   .lang-swap footer,
   .lang-swap .nav { opacity: 1; }
 }
+
+/* ==========================================================================
+   Flip cards (projetos): só ativo com JavaScript
+   ========================================================================== */
+.js .flip {
+  perspective: 1400px;
+}
+
+.flip-inner {
+  display: grid;
+  flex: 1;
+  min-height: 100%;
+}
+
+.js .flip-inner {
+  transform-style: preserve-3d;
+  transition: transform .75s var(--ease);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.js .flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.js .flip-back {
+  transform: rotateY(180deg);
+}
+
+.js .flip.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+html:not(.js) .flip-back { display: none; }
+
+.flip-toggle {
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 6px 14px;
+  font: 600 .875rem var(--font-body);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background var(--t), border-color var(--t);
+}
+.flip-toggle:hover {
+  background: #E0E8FA;
+  border-color: #C9D6F6;
+}
+.flip-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.flip-face .links { margin-top: auto; }
+
+.verso-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.verso {
+  margin-top: 14px;
+  display: grid;
+  gap: 14px;
+}
+.verso dt {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.verso dd {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+}
+.verso .tags { margin-top: 0; }
+
+/* Movimento reduzido: sem rotação, só troca de conteúdo */
+@media (prefers-reduced-motion: reduce) {
+  .js .flip-inner { transition: none; transform: none !important; }
+  .js .flip-back { transform: none; }
+  .js .flip:not(.is-flipped) .flip-back { display: none; }
+  .js .flip.is-flipped .flip-front { display: none; }
+}
