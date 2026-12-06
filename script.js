@@ -235,7 +235,9 @@
   "Ferramenta de uso pessoal para priorizar vagas e acompanhar candidaturas. Não é um projeto para cliente.": "Personal tool to prioritize jobs and track applications. Not a client project.",
   "Apresentar projetos, conhecimentos, experiência profissional e currículo em um só lugar.": "Present projects, skills, professional experience, and resume in one place.",
   "Site estático, sem framework, com versões em português e inglês, navegação por teclado e respeito à preferência de redução de movimento.": "Static site, no framework, in Portuguese and English, with keyboard navigation and respect for reduced-motion settings.",
-  "Porta de entrada para recrutadores, com currículo para download.": "Entry point for recruiters, with a downloadable resume."
+  "Porta de entrada para recrutadores, com currículo para download.": "Entry point for recruiters, with a downloadable resume.",
+  "Projeto em desenvolvimento. Front-end e API são separados, o que permite evoluir cada parte sem afetar a outra. Uma versão em Flutter está planejada para o futuro.": "Project in development. The front end and API are separate, so each part can evolve without affecting the other. A Flutter version is planned for the future.",
+  "Aplicação web pessoal": "Personal web application"
 };
   const ariaRules = [
     [/^Site d[oa] (.+) \(abre em nova aba\)$/, (m) => `Website of ${m[1]} (opens in new tab)`],
