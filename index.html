@@ -18,8 +18,9 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23315BD6'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='white'%3EKV%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/khristopher.jpg">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@700;800&display=swap"></noscript>
+  <link rel="preload" as="image" href="assets/images/khristopher.jpg" imagesrcset="assets/images/khristopher-480.jpg 480w, assets/images/khristopher.jpg 900w" imagesizes="(min-width: 900px) 360px, 60vw">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -27,7 +28,7 @@
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="site-header">
     <div class="wrap header-in">
-      <a class="logo" href="#inicio" aria-label="Khristopher Vasconcellos Vieira, início">KV</a>
+      <a class="logo" href="#inicio" aria-label="KV, Khristopher Vasconcellos Vieira, início">KV</a>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" class="lang-btn" data-lang="pt-BR" lang="pt-BR" aria-pressed="true">PT-BR</button>
         <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -47,7 +48,7 @@
           <p class="hero-text">Desenvolvo sites e lojas virtuais responsivos, da interface à publicação. Minha experiência em TI corporativa também envolve suporte técnico, SAP Business One, consultas SQL e automação com Python.</p>
           <div class="actions"><a class="btn btn-primary" href="#projetos">Ver projetos</a></div>
         </div>
-        <div class="hero-photo"><img class="avatar" src="assets/images/khristopher.jpg" srcset="assets/images/khristopher-480.jpg 480w, assets/images/khristopher.jpg 900w" sizes="(min-width: 900px) 380px, 64vw" width="900" height="900" alt="Retrato de Khristopher Vasconcellos Vieira" fetchpriority="high"></div>
+        <div class="hero-photo"><img class="avatar" src="assets/images/khristopher.jpg" srcset="assets/images/khristopher-480.jpg 480w, assets/images/khristopher.jpg 900w" sizes="(min-width: 900px) 360px, 60vw" width="900" height="900" alt="Retrato de Khristopher Vasconcellos Vieira" fetchpriority="high"></div>
       </div>
     </section>
     <section id="projetos" aria-labelledby="t-projetos"><div class="wrap">
@@ -71,7 +72,7 @@
       <article class="card job reveal"><h3>Desenvolvedor Web e Suporte Técnico</h3><p class="job-sub">Autônomo</p><ul class="features"><li>Desenvolvimento de sites e lojas virtuais para clientes e negócios familiares.</li><li>Participação em todas as etapas, desde o layout até a publicação.</li><li>Configuração de domínios e ajustes técnicos.</li><li>Suporte técnico e manutenção de computadores.</li></ul></article>
       <article class="card job reveal"><h3>Controlador de Acessos</h3><p class="plain">Experiência profissional anterior na área de controle de acessos.</p></article>
     </div></div></section>
-    <section id="sobre" aria-labelledby="t-sobre"><div class="wrap about-grid"><div class="about-text reveal"><h2 id="t-sobre" style="font-size:clamp(1.75rem,4.5vw,2.4rem);font-weight:800;margin-bottom:20px">Desenvolvimento e suporte em tecnologia.</h2><p>Sou formado em Análise e Desenvolvimento de Sistemas pela UNIP e atuo na área de tecnologia, combinando desenvolvimento web com suporte de TI em ambiente corporativo.</p><p>Nos projetos web, trabalho desde a construção da interface até a publicação, configuração de domínio e ajustes. Na rotina de TI, atuo com SAP Business One, SQL, atendimento a usuários e automação de tarefas.</p></div><div class="about-side" data-stagger><div class="card panel reveal"><h3>Formação</h3><ul><li><strong>Análise e Desenvolvimento de Sistemas</strong>, UNIP (2024)</li><li><strong>Automação com Python</strong>, XPE (2024)</li><li><strong>Cibersegurança</strong>, Escola DNC (2022)</li></ul></div><div class="card panel reveal"><h3>Idiomas</h3><ul><li><strong>Português:</strong> nativo</li><li><strong>Inglês:</strong> intermediário/avançado</li><li><strong>Espanhol:</strong> intermediário</li></ul></div></div></div></section>
+    <section id="sobre" aria-labelledby="t-sobre"><div class="wrap about-grid"><div class="about-text reveal"><h2 id="t-sobre">Desenvolvimento e suporte em tecnologia.</h2><p>Sou formado em Análise e Desenvolvimento de Sistemas pela UNIP e atuo na área de tecnologia, combinando desenvolvimento web com suporte de TI em ambiente corporativo.</p><p>Nos projetos web, trabalho desde a construção da interface até a publicação, configuração de domínio e ajustes. Na rotina de TI, atuo com SAP Business One, SQL, atendimento a usuários e automação de tarefas.</p></div><div class="about-side" data-stagger><div class="card panel reveal"><h3>Formação</h3><ul><li><strong>Análise e Desenvolvimento de Sistemas</strong>, UNIP (2024)</li><li><strong>Automação com Python</strong>, XPE (2024)</li><li><strong>Cibersegurança</strong>, Escola DNC (2022)</li></ul></div><div class="card panel reveal"><h3>Idiomas</h3><ul><li><strong>Português:</strong> nativo</li><li><strong>Inglês:</strong> intermediário/avançado</li><li><strong>Espanhol:</strong> intermediário</li></ul></div></div></div></section>
     <section id="curriculo" aria-labelledby="t-curriculo"><div class="wrap"><div class="section-head reveal"><h2 id="t-curriculo">Currículo profissional.</h2></div><div class="card cv-box reveal"><p class="cv-id">Khristopher Vasconcellos Vieira</p><p class="cv-role">Desenvolvedor Web Júnior · Front-end Developer</p><div class="actions"><a class="btn btn-primary" href="assets/documents/Curriculo_Khristopher_Vasconcellos_Vieira.pdf" download="Curriculo_Khristopher_Vasconcellos_Vieira.pdf" type="application/pdf">Baixar currículo em PDF</a></div></div></div></section>
     <section class="contact" id="contato" aria-labelledby="t-contato"><div class="wrap"><div class="card contact-card reveal"><h2 id="t-contato">Vamos conversar?</h2><p>Aberto a oportunidades em desenvolvimento web e tecnologia da informação.</p><div class="contact-links"><a href="mailto:khristopheer4@gmail.com"><span>E-mail</span><b>khristopheer4@gmail.com</b></a><a href="https://www.linkedin.com/in/khristopher-vieira" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><b>khristopher-vieira</b></a><a href="https://github.com/oKhristopher" target="_blank" rel="noopener noreferrer"><span>GitHub</span><b>oKhristopher</b></a></div></div></div></section>
   </main>

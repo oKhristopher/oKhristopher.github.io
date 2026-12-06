@@ -210,10 +210,6 @@ section { padding: var(--section-y) 0; }
   font-size: clamp(1.7rem, 4vw, 2.25rem);
   font-weight: 800;
 }
-.section-head p {
-  color: var(--muted);
-  margin-top: 12px;
-}
 
 /* ==========================================================================
    Hero
@@ -306,15 +302,6 @@ section { padding: var(--section-y) 0; }
   box-shadow: 0 6px 16px rgba(49, 91, 214, .25);
 }
 
-.btn-ghost {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--line-strong);
-}
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
 
 /* ==========================================================================
    Cards and projects
@@ -527,6 +514,11 @@ section { padding: var(--section-y) 0; }
   gap: 40px;
 }
 
+.about-text h2 {
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
+  font-weight: 800;
+  margin-bottom: 20px;
+}
 .about-text p + p { margin-top: 16px; }
 .about-text p { color: var(--muted); }
 
@@ -572,22 +564,6 @@ section { padding: var(--section-y) 0; }
 }
 .cv-box .actions { margin-top: 22px; }
 
-.pdf-frame,
-.pdf-note:not(.pdf-note-m) { display: none; }
-
-.pdf-frame {
-  margin-top: 24px;
-  width: 100%;
-  height: 520px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-}
-.pdf-note {
-  margin-top: 12px;
-  font-size: .9rem;
-  color: var(--muted);
-}
 
 /* ==========================================================================
    Contact
@@ -675,7 +651,6 @@ main, footer, .nav {
 @media (min-width: 640px) {
   .grid-skills { grid-template-columns: repeat(2, 1fr); }
   .contact-links { grid-template-columns: repeat(3, 1fr); }
-  .pdf-frame { height: 640px; }
   .project, .featured { padding: 32px; }
   .compact { padding: 24px 26px; }
 }
@@ -744,9 +719,6 @@ main, footer, .nav {
 
   .contact-card { padding: 56px; }
   .cv-box { padding: 32px; }
-  .pdf-frame { height: 780px; display: block; }
-  .pdf-note:not(.pdf-note-m) { display: block; }
-  .pdf-note-m { display: none; }
 }
 
 @media (min-width: 1000px) {

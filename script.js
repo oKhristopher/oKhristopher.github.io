@@ -161,8 +161,32 @@
   "Ir para o conteúdo": "Skip to content",
   "Abrir menu": "Open menu",
   "Fechar menu": "Close menu",
-  "Idioma / Language": "Language"
+  "Idioma / Language": "Language",
+  "Portfólio Web": "Portfolio website",
+  "Chatbot para WhatsApp e Instagram": "WhatsApp and Instagram chatbot",
+  "Buscador de vagas de TI": "IT job search tool",
+  "React e Next.js": "React and Next.js",
+  "Node.js e FastAPI": "Node.js and FastAPI",
+  "Git e GitHub": "Git and GitHub",
+  "SQL e SQL Server": "SQL and SQL Server",
+  "Khristopher Vasconcellos Vieira · Araraquara, SP ·": "Khristopher Vasconcellos Vieira · Araraquara, Brazil ·"
 };
+  const ariaRules = [
+    [/^Site d[oa] (.+) \(abre em nova aba\)$/, (m) => `Website of ${m[1]} (opens in new tab)`],
+    [/^GitHub d[oa] (.+) \(abre em nova aba\)$/, (m) => `GitHub of ${m[1]} (opens in new tab)`],
+    [/^Projeto (.+) \(abre em nova aba\)$/, (m) => `Project ${m[1]} (opens in new tab)`],
+    [/^(KV, Khristopher Vasconcellos Vieira), início$/, (m) => `${m[1]}, home`],
+  ];
+  const translateAria = (text, english) => {
+    if (!english) return text;
+    for (const [pattern, build] of ariaRules) {
+      const match = text.match(pattern);
+      if (match) return build(match);
+    }
+    return text;
+  };
+  const ariaElements = [...document.querySelectorAll('[aria-label]')];
+  const avatar = document.querySelector('.avatar');
   const originalTextNodes = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
@@ -191,6 +215,15 @@
     if (navToggle) navToggle.setAttribute('aria-label', english ? 'Open menu' : 'Abrir menu');
     const skip = document.querySelector('.skip');
     if (skip) skip.setAttribute('aria-label', english ? 'Skip to content' : 'Ir para o conteúdo');
+    ariaElements.forEach((element) => {
+      if (element.classList.contains('nav-toggle') || element.classList.contains('skip')) return;
+      const original = element.dataset.ariaPt ?? element.getAttribute('aria-label');
+      element.dataset.ariaPt = original;
+      element.setAttribute('aria-label', translateAria(original, english));
+    });
+    if (avatar) {
+      avatar.alt = english ? 'Portrait of Khristopher Vasconcellos Vieira' : 'Retrato de Khristopher Vasconcellos Vieira';
+    }
   };
   const updateLanguage = (language) => {
     window.clearTimeout(languageSwapTimer);
