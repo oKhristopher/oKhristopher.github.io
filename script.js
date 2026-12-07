@@ -171,9 +171,10 @@
     "Concentrar a apresentação dos serviços e o contato com a cliente em um só lugar, com acesso direto pelo WhatsApp.": "Bring the service presentation and client contact together in one place, with direct access via WhatsApp.",
     "Desenvolvi o site institucional responsivo.": "I built the responsive business website.",
     "Apresentação dos serviços: abertura e baixa de CNPJ MEI, regularização, emissão de NFS-e e DAS e acompanhamento mensal": "Service presentation: opening and closing MEI company registrations, regularization, NFS-e and DAS issuance, and monthly follow-up",
-    "Seção de diferenciais e atendimento": "Section on differentiators and service",
-    "Contato direto pelo WhatsApp": "Direct contact via WhatsApp",
-
+    "Seção de diferenciais com lista numerada": "Differentiators section with a numbered list",
+    "Contato direto pelo WhatsApp, com mensagem pré-preenchida": "Direct contact via WhatsApp, with a pre-filled message",
+    "Menu responsivo e SEO com Open Graph e dados estruturados": "Responsive menu and SEO with Open Graph and structured data",
+    
     "Loja virtual de maquiagem e cosméticos": "Online makeup and cosmetics store",
     "Catálogo online com pedidos pelo WhatsApp e painel para a própria loja gerenciar produtos e imagens.": "Online catalog with WhatsApp orders and an admin panel for the store to manage its own products and images.",
     "Dar à loja um catálogo online próprio e um canal direto para receber pedidos.": "Give the store its own online catalog and a direct channel for orders.",
