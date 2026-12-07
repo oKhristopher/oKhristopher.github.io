@@ -66,7 +66,7 @@
           <p class="hero-text">Desenvolvo sites e lojas virtuais responsivos, da interface à publicação. Minha experiência em TI corporativa também envolve suporte técnico, SAP Business One, consultas SQL e automação com Python.</p>
           <div class="actions">
             <a class="btn btn-primary" href="#projetos">Ver projetos</a>
-            <a class="btn btn-ghost" href="assets/documents/Curriculo_Khristopher_Vasconcellos_Vieira.pdf" download="Curriculo_Khristopher_Vasconcellos_Vieira.pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar currículo</span></a>
+            <button type="button" class="btn btn-ghost" data-cv-open aria-haspopup="dialog" aria-controls="cv-dialog"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar currículo</span></button>
           </div>
           <ul class="hero-links">
             <li><a href="https://github.com/oKhristopher" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
@@ -331,7 +331,7 @@
           </div>
           <div class="actions">
             <a class="btn btn-ghost" href="assets/documents/Curriculo_Khristopher_Vasconcellos_Vieira.pdf" target="_blank" rel="noopener" aria-label="Visualizar currículo em PDF (abre em nova aba)"><span>Visualizar</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-primary" href="assets/documents/Curriculo_Khristopher_Vasconcellos_Vieira.pdf" download="Curriculo_Khristopher_Vasconcellos_Vieira.pdf" type="application/pdf"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar PDF</span></a>
+            <button type="button" class="btn btn-primary" data-cv-open aria-haspopup="dialog" aria-controls="cv-dialog"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Baixar PDF</span></button>
           </div>
         </div>
       </div>
@@ -355,6 +355,16 @@
   </main>
 
   <footer><div class="wrap foot-in"><p>Khristopher Vasconcellos Vieira · Araraquara, SP · <span id="year">2026</span></p><a href="#inicio">Voltar ao topo</a></div></footer>
+  <dialog id="cv-dialog" class="cv-dialog" aria-labelledby="cv-dialog-title">
+    <form method="dialog">
+      <h2 id="cv-dialog-title">Qual currículo você quer baixar?</h2>
+      <div class="cv-options">
+        <a class="btn btn-primary" href="assets/documents/curriculo-front-end.pdf" download="Curriculo_Khristopher_Vasconcellos_Vieira_Front-end.pdf" data-cv-download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Front-end</span></a>
+        <a class="btn btn-primary" href="assets/documents/curriculo-back-end.pdf" download="Curriculo_Khristopher_Vasconcellos_Vieira_Back-end.pdf" data-cv-download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Back-end</span></a>
+      </div>
+      <button type="submit" class="btn btn-ghost">Cancelar</button>
+    </form>
+  </dialog>
   <script src="script.js" defer></script>
 </body>
 </html>

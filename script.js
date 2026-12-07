@@ -125,6 +125,28 @@
     });
   }
 
+  /* ---------- Escolha de currículo ---------- */
+  const cvDialog = document.getElementById('cv-dialog');
+  if (cvDialog) {
+    let cvTrigger = null;
+    document.querySelectorAll('[data-cv-open]').forEach((button) => {
+      button.addEventListener('click', () => {
+        cvTrigger = button;
+        cvDialog.showModal();
+      });
+    });
+    cvDialog.addEventListener('click', (event) => {
+      if (event.target === cvDialog) cvDialog.close();
+    });
+    cvDialog.querySelectorAll('[data-cv-download]').forEach((link) => {
+      link.addEventListener('click', () => cvDialog.close());
+    });
+    cvDialog.addEventListener('close', () => {
+      if (cvTrigger) cvTrigger.focus();
+      cvTrigger = null;
+    });
+  }
+
   /* ---------- Idioma ---------- */
   const languageButtons = [...document.querySelectorAll('.lang-btn')];
   const ptToEn = {
@@ -295,6 +317,8 @@
     "Khristopher Vasconcellos Vieira · Desenvolvedor Web Júnior · Front-end": "Khristopher Vasconcellos Vieira · Junior Web Developer · Front-end",
     "Visualizar": "View",
     "Baixar PDF": "Download PDF",
+    "Qual currículo você quer baixar?": "Which resume do you want to download?",
+    "Cancelar": "Cancel",
 
     "Vamos conversar?": "Let's talk",
     "Aberto a oportunidades em desenvolvimento web e tecnologia da informação.": "Open to opportunities in web development and information technology.",

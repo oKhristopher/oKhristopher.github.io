@@ -585,6 +585,21 @@ html:not(.js) .flip-badge { display: none; }
 .cv-role { color: var(--muted); margin-top: 4px; }
 .cv-box .actions { margin-top: 0; }
 
+.cv-dialog {
+  width: min(92vw, 420px);
+  padding: 28px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(32, 38, 50, .2);
+}
+.cv-dialog::backdrop { background: rgba(32, 38, 50, .45); }
+.cv-dialog h2 { font-size: 1.35rem; font-weight: 800; margin-bottom: 20px; }
+.cv-dialog form { margin: 0; }
+.cv-options { display: grid; gap: 12px; margin-bottom: 12px; }
+.cv-options .btn, .cv-dialog form > .btn { width: 100%; }
+
 /* ==========================================================================
    Contact
    ========================================================================== */
