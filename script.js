@@ -52,40 +52,70 @@
     items.forEach((element) => observer.observe(element));
   }
 
-  /* ---------- Flip cards (clique, toque e teclado) ---------- */
-  const cardStates = [];
-  document.querySelectorAll('.flip').forEach((card) => {
-    const front = card.querySelector('.flip-front');
-    const back = card.querySelector('.flip-back');
-    const state = { flipped: false };
-    const render = () => {
-      const focused = document.activeElement;
-      card.classList.toggle('is-flipped', state.flipped);
-      card.querySelectorAll('.flip-toggle').forEach((button) => button.setAttribute('aria-expanded', String(state.flipped)));
-      front.inert = state.flipped;
-      back.inert = !state.flipped;
-      if (state.flipped && front.contains(focused)) back.querySelector('.flip-toggle')?.focus({ preventScroll: true });
-      if (!state.flipped && back.contains(focused)) front.querySelector('.flip-toggle')?.focus({ preventScroll: true });
-    };
-    card.addEventListener('click', (event) => {
-      if (event.target.closest('a')) return;
-      if (window.getSelection && String(window.getSelection()).length > 0) return;
-      state.flipped = !state.flipped;
-      render();
+  /* ---------- Projetos: empilhamento e captura ao rolar ---------- */
+  const stackQuery = window.matchMedia('(min-width: 900px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const featured = [...document.querySelectorAll('.featured')];
+  const STACK_GAP = 16;
+  const STACK_STEP = 12;
+  const SHRINK = 0.03;
+  const measureShots = () => {
+    featured.forEach((card) => {
+      const shot = card.querySelector('.shot');
+      const img = shot?.querySelector('img');
+      if (!shot || !img) return;
+      const travel = stackQuery.matches ? Math.min(0, shot.clientHeight - img.offsetHeight) : 0;
+      card.style.setProperty('--travel', `${travel}px`);
     });
-    cardStates.push({ card, state, render });
-    render();
+  };
+  let stackFrame = 0;
+  const updateStack = () => {
+    stackFrame = 0;
+    const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 72;
+    const active = stackQuery.matches;
+    const tops = featured.map((card, i) => ({ top: card.getBoundingClientRect().top, stick: headerH + STACK_GAP + STACK_STEP * i }));
+    let front = null;
+    featured.forEach((card, i) => {
+      let covering = 0;
+      for (let j = i + 1; j < featured.length; j++) {
+        if (tops[j].top <= tops[j].stick + 1) covering++;
+      }
+      card.style.setProperty('--s', active ? (1 - SHRINK * covering).toFixed(3) : '1');
+      if (active && tops[i].top <= tops[i].stick + 1) front = card;
+    });
+    featured.forEach((card) => card.classList.toggle('is-current', card === front));
+  };
+  const requestStack = () => {
+    if (!stackFrame) stackFrame = window.requestAnimationFrame(updateStack);
+  };
+  featured.forEach((card) => {
+    card.querySelector('.shot img')?.addEventListener('load', () => { measureShots(); requestStack(); });
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    if (nav.classList.contains('open')) {
-      setMenu(false);
-      toggle.focus();
-    }
-    cardStates.forEach(({ state, render }) => {
-      if (!state.flipped) return;
-      state.flipped = false;
-      render();
+  window.addEventListener('scroll', requestStack, { passive: true });
+  window.addEventListener('resize', () => { measureShots(); requestStack(); });
+  stackQuery.addEventListener('change', () => { measureShots(); requestStack(); });
+  measureShots();
+  requestStack();
+
+  /* ---------- Detalhes dos projetos (janela) ---------- */
+  let dialogTrigger = null;
+  document.querySelectorAll('[data-dialog-open]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.dialogOpen);
+      if (!dialog) return;
+      dialogTrigger = button;
+      dialog.showModal();
+    });
+  });
+  document.querySelectorAll('.project-dialog').forEach((dialog) => {
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
+      button.addEventListener('click', () => dialog.close());
+    });
+    dialog.addEventListener('close', () => {
+      if (dialogTrigger) dialogTrigger.focus();
+      dialogTrigger = null;
     });
   });
 
@@ -174,7 +204,7 @@
     "Suporte e sistemas de TI": "IT support and systems",
     "Usuários e acessos no SAP Business One, consultas SQL e relatórios, suporte a usuários, equipamentos e rede.": "Users and access in SAP Business One, SQL queries and reports, and support for users, equipment, and networks.",
 
-    "Quatro projetos em destaque. Clique em um card para ver tecnologias, problema resolvido e minha contribuição.": "Four featured projects. Click a card to see the technologies, the problem solved, and my contribution.",
+    "Quatro projetos em destaque. Abra os detalhes de cada um para ver tecnologias, problema resolvido e minha contribuição.": "Four featured projects. Open each one's details to see technologies, problem solved, and my contribution.",
     "Entregue": "Completed",
     "Em desenvolvimento": "In development",
     "Site": "Website",
@@ -182,6 +212,7 @@
     "Projeto de uso pessoal": "Personal-use project",
     "Ver detalhes": "View details",
     "Voltar": "Back",
+    "Fechar": "Close",
     "Finalidade": "Purpose",
     "Problema que resolve": "Problem it solves",
     "Minha contribuição": "My contribution",

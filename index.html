@@ -102,137 +102,124 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2 id="t-projetos">Projetos</h2>
-          <p>Quatro projetos em destaque. Clique em um card para ver tecnologias, problema resolvido e minha contribuição.</p>
+          <p>Quatro projetos em destaque. Abra os detalhes de cada um para ver tecnologias, problema resolvido e minha contribuição.</p>
         </div>
 
         <div class="grid-featured" data-stagger>
-          <!-- Ateliê da Make -->
-          <article class="card flip reveal" aria-labelledby="p-make">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="shot"><img src="assets/images/projects/make-640.webp" srcset="assets/images/projects/make-640.webp 640w, assets/images/projects/make-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial da loja Ateliê da Make"><span class="flip-badge" aria-hidden="true"><svg class="icon"><use href="#i-flip"/></svg></span></div>
-                <div class="face-body">
-                  <div class="project-top"><h3 id="p-make">Ateliê da Make</h3><span class="status">Entregue</span></div>
-                  <p class="category">Loja virtual de maquiagem e cosméticos</p>
-                  <p class="project-desc">Catálogo online com pedidos pelo WhatsApp e painel para a própria loja gerenciar produtos e imagens.</p>
-                  <div class="face-foot">
-                    <div class="links"><a href="https://atelie-da-make.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê da Make (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                    <button type="button" class="flip-toggle" aria-expanded="false" aria-controls="v-make"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
-                  </div>
-                </div>
+          <article class="card featured reveal" style="--i: 0" aria-labelledby="p-make">
+            <div class="shot"><img src="assets/images/projects/make-640.webp" srcset="assets/images/projects/make-640.webp 640w, assets/images/projects/make-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial da loja Ateliê da Make"></div>
+            <div class="featured-text">
+              <p class="card-num">01 / 04</p>
+              <div class="project-top"><h3 id="p-make">Ateliê da Make</h3><span class="status">Entregue</span></div>
+              <p class="category">Loja virtual de maquiagem e cosméticos</p>
+              <p class="project-desc">Catálogo online com pedidos pelo WhatsApp e painel para a própria loja gerenciar produtos e imagens.</p>
+              <ul class="tags"><li>Next.js</li><li>React</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare Pages</li></ul>
+              <div class="face-foot">
+                <div class="links"><a href="https://atelie-da-make.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê da Make (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                <button type="button" class="details-btn" aria-haspopup="dialog" aria-controls="dlg-make" data-dialog-open="dlg-make"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
               </div>
-              <div class="flip-face flip-back" id="v-make">
-                <h3 class="verso-title">Ateliê da Make</h3>
-                <dl class="verso">
+            </div>
+          </article>
+          <article class="card featured reveal" style="--i: 1" aria-labelledby="p-vania">
+            <div class="shot"><img src="assets/images/projects/vania-640.webp" srcset="assets/images/projects/vania-640.webp 640w, assets/images/projects/vania-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial do Ateliê Vânia Vieira"></div>
+            <div class="featured-text">
+              <p class="card-num">02 / 04</p>
+              <div class="project-top"><h3 id="p-vania">Ateliê Vânia Vieira</h3></div>
+              <p class="category">Loja virtual de artesanato em feltro</p>
+              <p class="project-desc">Presença digital para uma artesã mostrar peças em feltro e receber encomendas pelo WhatsApp.</p>
+              <ul class="tags"><li>Next.js</li><li>React</li><li>JavaScript</li><li>lucide-react</li><li>Cloudflare Pages</li></ul>
+              <div class="face-foot">
+                <div class="links"><a href="https://atelievaniavieira.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê Vânia Vieira (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                <button type="button" class="details-btn" aria-haspopup="dialog" aria-controls="dlg-vania" data-dialog-open="dlg-vania"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card featured reveal" style="--i: 2" aria-labelledby="p-palavra">
+            <div class="shot"><img src="assets/images/projects/palavra-640.webp" srcset="assets/images/projects/palavra-640.webp 640w, assets/images/projects/palavra-860.webp 860w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="860" height="2000" loading="lazy" decoding="async" alt="Tela inicial do Palavra Viva"></div>
+            <div class="featured-text">
+              <p class="card-num">03 / 04</p>
+              <div class="project-top"><h3 id="p-palavra">Palavra Viva</h3><span class="status">Em desenvolvimento</span></div>
+              <p class="category">Aplicativo de passagens bíblicas</p>
+              <p class="project-desc">Conversa com IA que relaciona situações e sentimentos a passagens bíblicas com referência confirmada.</p>
+              <ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Google Gemini</li><li>Vitest</li><li>PWA</li></ul>
+              <div class="face-foot">
+                <div class="links"><a href="https://palavra-viva-mybr.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Site do Palavra Viva (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                <button type="button" class="details-btn" aria-haspopup="dialog" aria-controls="dlg-palavra" data-dialog-open="dlg-palavra"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
+              </div>
+            </div>
+          </article>
+          <article class="card featured reveal" style="--i: 3" aria-labelledby="p-naara">
+            <div class="shot"><img src="assets/images/projects/naara-640.webp" srcset="assets/images/projects/naara-640.webp 640w, assets/images/projects/naara-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial do site da N L Assessoria Contábil"></div>
+            <div class="featured-text">
+              <p class="card-num">04 / 04</p>
+              <div class="project-top"><h3 id="p-naara">N L Assessoria Contábil</h3><span class="status">Entregue</span></div>
+              <p class="category">Site institucional de assessoria contábil para MEIs</p>
+              <p class="project-desc">Site institucional responsivo que apresenta os serviços da assessoria e direciona o atendimento para o WhatsApp.</p>
+              <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="face-foot">
+                <div class="links"><a href="https://nl-assessoria-contabil.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Site da N L Assessoria Contábil (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                <button type="button" class="details-btn" aria-haspopup="dialog" aria-controls="dlg-naara" data-dialog-open="dlg-naara"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <dialog class="project-dialog" id="dlg-make" aria-labelledby="dlg-make-title">
+          <div class="dialog-head">
+            <h3 class="verso-title" id="dlg-make-title">Ateliê da Make</h3>
+            <button type="button" class="dialog-close" data-dialog-close>Fechar</button>
+          </div>
+          <dl class="verso">
                   <div><dt>Tecnologias</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>JavaScript</li><li>Supabase</li><li>Cloudflare Pages</li></ul></dd></div>
                   <div><dt>Finalidade</dt><dd>Dar à loja um catálogo online próprio e um canal direto para receber pedidos.</dd></div>
                   <div><dt>Problema que resolve</dt><dd>Manter o catálogo atualizado sem editar código e receber pedidos sem depender de plataforma de pagamento.</dd></div>
                   <div><dt>Minha contribuição</dt><dd>Desenvolvi o projeto completo: interface, catálogo, painel administrativo, integração com Supabase e publicação. Sou o único autor do repositório.</dd></div>
                   <div><dt>Funcionalidades</dt><dd><ul class="feat"><li>Catálogo com busca, categorias e marcas</li><li>Carrinho com pedido pelo WhatsApp e opção de retirada ou entrega</li><li>Painel com login, upload de imagens e conversão de fotos HEIC</li><li>Galeria do Instagram gerenciada pelo painel</li><li>Páginas legais, aviso de cookies e CI com auditoria de dependências</li></ul></dd></div>
                 </dl>
-                <div class="face-foot">
-                  <div class="links"><a href="https://atelie-da-make.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê da Make (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                  <button type="button" class="flip-toggle" aria-expanded="true" aria-controls="v-make"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Voltar</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Ateliê Vânia Vieira -->
-          <article class="card flip reveal" aria-labelledby="p-vania">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="shot"><img src="assets/images/projects/vania-640.webp" srcset="assets/images/projects/vania-640.webp 640w, assets/images/projects/vania-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial do Ateliê Vânia Vieira"><span class="flip-badge" aria-hidden="true"><svg class="icon"><use href="#i-flip"/></svg></span></div>
-                <div class="face-body">
-                  <div class="project-top"><h3 id="p-vania">Ateliê Vânia Vieira</h3></div>
-                  <p class="category">Loja virtual de artesanato em feltro</p>
-                  <p class="project-desc">Presença digital para uma artesã mostrar peças em feltro e receber encomendas pelo WhatsApp.</p>
-                  <div class="face-foot">
-                    <div class="links"><a href="https://atelievaniavieira.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê Vânia Vieira (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                    <button type="button" class="flip-toggle" aria-expanded="false" aria-controls="v-vania"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
-                  </div>
-                </div>
-              </div>
-              <div class="flip-face flip-back" id="v-vania">
-                <h3 class="verso-title">Ateliê Vânia Vieira</h3>
-                <dl class="verso">
+          <div class="face-foot"><div class="links"><a href="https://atelie-da-make.pages.dev/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê da Make (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        </dialog>
+        <dialog class="project-dialog" id="dlg-vania" aria-labelledby="dlg-vania-title">
+          <div class="dialog-head">
+            <h3 class="verso-title" id="dlg-vania-title">Ateliê Vânia Vieira</h3>
+            <button type="button" class="dialog-close" data-dialog-close>Fechar</button>
+          </div>
+          <dl class="verso">
                   <div><dt>Tecnologias</dt><dd><ul class="tags"><li>Next.js</li><li>React</li><li>JavaScript</li><li>lucide-react</li><li>Cloudflare Pages</li></ul></dd></div>
                   <div><dt>Finalidade</dt><dd>Criar uma presença digital para a empreendedora apresentar seus produtos de artesanato em feltro e facilitar o contato com clientes.</dd></div>
                   <div><dt>Problema que resolve</dt><dd>Reunir catálogo, informações de encomenda e contato em um só lugar, com o pedido pronto para enviar pelo WhatsApp.</dd></div>
                   <div><dt>Minha contribuição</dt><dd>Desenvolvi o site do início à publicação: interface, catálogo, carrinho, checkout e domínio personalizado. Sou o único autor do repositório.</dd></div>
                   <div><dt>Funcionalidades</dt><dd><ul class="feat"><li>Catálogo com busca</li><li>Carrinho e checkout com entrega ou retirada, que monta o pedido para o WhatsApp</li><li>Seções de como funciona, cuidados com as peças e perguntas frequentes</li><li>Aviso de privacidade e cabeçalhos de segurança HTTP</li></ul></dd></div>
                 </dl>
-                <div class="face-foot">
-                  <div class="links"><a href="https://atelievaniavieira.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê Vânia Vieira (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                  <button type="button" class="flip-toggle" aria-expanded="true" aria-controls="v-vania"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Voltar</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Palavra Viva -->
-          <article class="card flip reveal" aria-labelledby="p-palavra">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="shot"><img src="assets/images/projects/palavra-640.webp" srcset="assets/images/projects/palavra-640.webp 640w, assets/images/projects/palavra-860.webp 860w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="860" height="2000" loading="lazy" decoding="async" alt="Tela inicial do Palavra Viva"><span class="flip-badge" aria-hidden="true"><svg class="icon"><use href="#i-flip"/></svg></span></div>
-                <div class="face-body">
-                  <div class="project-top"><h3 id="p-palavra">Palavra Viva</h3><span class="status">Em desenvolvimento</span></div>
-                  <p class="category">Aplicativo de passagens bíblicas</p>
-                  <p class="project-desc">Conversa com IA que relaciona situações e sentimentos a passagens bíblicas com referência confirmada.</p>
-                  <div class="face-foot">
-                    <div class="links"><a href="https://palavra-viva-mybr.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Site do Palavra Viva (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                    <button type="button" class="flip-toggle" aria-expanded="false" aria-controls="v-palavra"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
-                  </div>
-                </div>
-              </div>
-              <div class="flip-face flip-back" id="v-palavra">
-                <h3 class="verso-title">Palavra Viva</h3>
-                <dl class="verso">
+          <div class="face-foot"><div class="links"><a href="https://atelievaniavieira.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Site do Ateliê Vânia Vieira (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        </dialog>
+        <dialog class="project-dialog" id="dlg-palavra" aria-labelledby="dlg-palavra-title">
+          <div class="dialog-head">
+            <h3 class="verso-title" id="dlg-palavra-title">Palavra Viva</h3>
+            <button type="button" class="dialog-close" data-dialog-close>Fechar</button>
+          </div>
+          <dl class="verso">
                   <div><dt>Tecnologias</dt><dd><ul class="tags"><li>React</li><li>Vite</li><li>Node.js</li><li>Google Gemini</li><li>Vitest</li><li>PWA</li></ul></dd></div>
                   <div><dt>Finalidade</dt><dd>Ajudar a encontrar passagens bíblicas relacionadas a situações e sentimentos.</dd></div>
                   <div><dt>Problema que resolve</dt><dd>Respostas de IA podem citar versículos errados. O servidor confirma cada referência em uma API de versículos antes de exibir.</dd></div>
                   <div><dt>Minha contribuição</dt><dd>Desenvolvi o front-end e a API, incluindo a integração com o Gemini, os limites de uso e os testes automatizados. Sou o único autor do repositório.</dd></div>
                   <div><dt>Funcionalidades</dt><dd><ul class="feat"><li>Chat com IA e seleção de temas</li><li>Leitura da Bíblia por livro e capítulo, em seis versões</li><li>Versículos salvos no dispositivo e instalação como PWA</li><li>Limite diário e por minuto, com sessão por cookie HttpOnly</li><li>Versão em Flutter planejada</li></ul></dd></div>
                 </dl>
-                <div class="face-foot">
-                  <div class="links"><a href="https://palavra-viva-mybr.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Site do Palavra Viva (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                  <button type="button" class="flip-toggle" aria-expanded="true" aria-controls="v-palavra"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Voltar</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-          <!-- N L Assessoria Contábil -->
-          <article class="card flip reveal" aria-labelledby="p-naara">
-            <div class="flip-inner">
-              <div class="flip-face flip-front">
-                <div class="shot"><img src="assets/images/projects/naara-640.webp" srcset="assets/images/projects/naara-640.webp 640w, assets/images/projects/naara-960.webp 960w" sizes="(min-width: 1000px) 360px, (min-width: 640px) 600px, 92vw" width="960" height="1500" loading="lazy" decoding="async" alt="Página inicial do site da N L Assessoria Contábil"><span class="flip-badge" aria-hidden="true"><svg class="icon"><use href="#i-flip"/></svg></span></div>
-                <div class="face-body">
-                  <div class="project-top"><h3 id="p-naara">N L Assessoria Contábil</h3><span class="status">Entregue</span></div>
-                  <p class="category">Site institucional de assessoria contábil para MEIs</p>
-                  <p class="project-desc">Site institucional responsivo que apresenta os serviços da assessoria e direciona o atendimento para o WhatsApp.</p>
-                  <div class="face-foot">
-                    <div class="links"><a href="https://nl-assessoria-contabil.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Site da N L Assessoria Contábil (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                    <button type="button" class="flip-toggle" aria-expanded="false" aria-controls="v-naara"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Ver detalhes</span></button>
-                  </div>
-                </div>
-              </div>
-              <div class="flip-face flip-back" id="v-naara">
-                <h3 class="verso-title">N L Assessoria Contábil</h3>
-                <dl class="verso">
+          <div class="face-foot"><div class="links"><a href="https://palavra-viva-mybr.onrender.com" target="_blank" rel="noopener noreferrer" aria-label="Site do Palavra Viva (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        </dialog>
+        <dialog class="project-dialog" id="dlg-naara" aria-labelledby="dlg-naara-title">
+          <div class="dialog-head">
+            <h3 class="verso-title" id="dlg-naara-title">N L Assessoria Contábil</h3>
+            <button type="button" class="dialog-close" data-dialog-close>Fechar</button>
+          </div>
+          <dl class="verso">
                   <div><dt>Tecnologias</dt><dd><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></dd></div>
                   <div><dt>Finalidade</dt><dd>Apresentar os serviços contábeis da assessoria a microempreendedores individuais (MEI).</dd></div>
                   <div><dt>Problema que resolve</dt><dd>Concentrar a apresentação dos serviços e o contato com a cliente em um só lugar, com acesso direto pelo WhatsApp.</dd></div>
                   <div><dt>Minha contribuição</dt><dd>Desenvolvi o site institucional responsivo.</dd></div>
                   <div><dt>Funcionalidades</dt><dd><ul class="feat"><li>Apresentação dos serviços: abertura e baixa de CNPJ MEI, regularização, emissão de NFS-e e DAS e acompanhamento mensal</li><li>Seção de diferenciais com lista numerada</li><li>Contato direto pelo WhatsApp, com mensagem pré-preenchida</li><li>Menu responsivo e SEO com Open Graph e dados estruturados</li></ul></dd></div>
                 </dl>
-                <div class="face-foot">
-                  <div class="links"><a href="https://nl-assessoria-contabil.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Site da N L Assessoria Contábil (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-                  <button type="button" class="flip-toggle" aria-expanded="true" aria-controls="v-naara"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg><span>Voltar</span></button>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
+          <div class="face-foot"><div class="links"><a href="https://nl-assessoria-contabil.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Site da N L Assessoria Contábil (abre em nova aba)">Site<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+        </dialog>
 
         <h3 class="subhead reveal">Outros projetos</h3>
         <div class="grid-projects" data-stagger>
